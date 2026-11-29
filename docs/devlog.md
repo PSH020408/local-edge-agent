@@ -342,3 +342,10 @@ Same day, from the user's review of the guide: "can I run a document question?" 
   calculation tools), recorded as tool work, not model size.
 - Launcher: a terminal command typed at the agent prompt (after forgetting /exit) gets a hint instead of an answer.
 
+## 2026-11-29 — Experiment Q1b
+
+- Confirmed with `ollama ps`: loading the 14B unloads the 8B on this Mac. Auto from a cold start with the
+  keep-the-loaded-model rule: 15 of 18 in 122 s (Q1: 178 s), two loads instead of six, five light questions kept
+  on the loaded 14B. Conclusion recorded in docs/reviews.md: here the choice ends up close to 14B alone after the
+  first hard question; it helps sessions of short questions and catches empty light answers.
+

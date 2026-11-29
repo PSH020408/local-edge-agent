@@ -92,8 +92,19 @@ what the Mac sends?"**
   about 15 s each and about 90 s in all. Three questions (a kettle's heating time, an RC filter's attenuation, a
   noise-figure SNR) were wrong with both models: those need better tools, not a larger model.
 - *Changed after Q1:* a question judged light that arrives while only the heavy model is loaded is answered by
-  the heavy one (a few seconds slower at most, against about 15 s to load the light one). Experiment Q1b repeats
+  the heavy one (a few seconds slower at most, against about 15 s to load the light one). Experiment Q1b repeated
   the auto mode from a cold start with this rule.
+- *Experiment Q1b (2026-11-29):* first, the cause was confirmed: after loading `qwen3:8b` and then `qwen3:14b`,
+  `ollama ps` listed only the 14B (9.3 GB); the 8B had been unloaded. Auto with the new rule: 15 of 18 right in
+  122 s (178 s before), two model loads instead of six. The light model answered L1-L3 in 1-2 s; it returned an
+  empty answer to "How many dBm is 1 W?" again, escalation loaded the 14B, and the 14B then kept every later
+  light question (five of them) instead of reloading the 8B.
+- *What Q1 and Q1b say, plainly:* on this 24 GB Mac only one of the two models fits in memory at a time, so per
+  question choice is close to the 14B alone (15 of 18 in 112 s) once a hard question has been asked. Its gains
+  are narrower than planned: sessions of short questions stay on the 8B (about half the 14B's time per answer and
+  5 GB instead of 9 GB, leaving room for the vision model), and an empty or stalled light answer is redone
+  instead of returned. A Mac with more memory, where both stay loaded, is where the choice would pay off fully;
+  that is not tested here.
 - *What the logs show for the network agent:* it sits at the light end. In the final live run all 15 questions
   were routed by the rules (the 1.7B router was never needed) and the card is built by code; the 4B model wrote
   only the two or three sentences under it.

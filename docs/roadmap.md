@@ -129,7 +129,7 @@ Done when: "why is my Wi-Fi slow?" returns the faulty segment, a verdict and a f
 held-out points within a stated error. Met: the card names the segment and the fix; the door-path model 3.1 and
 4.4 dB on the held-out points (proposed after the walks, so a new walk is its real test).
 
-- [x] Model per question (11-23): light 8B, heavy 14B for hard questions or when the light one does not finish; experiment Q1 to compare with each model alone
+- [x] Model per question (11-23): light 8B, heavy 14B for hard questions or when the light one does not finish; experiments Q1 and Q1b (11-25, 11-29): same accuracy as 14B (15 of 18); only one model fits in memory, so a loaded 14B keeps later light questions
 - [x] Terminal front door (11-23): `edge` menu of six modes with models loaded ahead, `edge <question>`, Korean questions at the zsh prompt, files copied in from anywhere
 
 Planned from the design review of 11-23 ([reviews.md](reviews.md)): experiment L1, whether the language model
