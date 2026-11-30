@@ -10,9 +10,9 @@ Dated entries: what was built, what was decided and why, and progress against th
 |---|---|---|---|---|
 | 6 close | 11-16 | 11-15 | | Regression passed (Run 45 and check); holdout pending |
 | 7 Hardware diagnosis, chip-aware from the start | 11-16 to 11-21 | 11-16 | 11-17 | Done: readers, store, sampler, diagnosis, agents (Run D6: no wrong answer), energy-mode policy, speed check, workload set W, power controller (C2). Deferred: battery tiers 3-5, sampler cost, SMC sensors |
-| 8 Wireless: Wi-Fi, coverage, Bluetooth | 11-22 to 11-26 | | | |
-| 9 iPhone client and battery-time model | 11-27 to 11-28 | | | |
-| 10 Portfolio | 11-29 to 11-30 | | | |
+| 8 Wireless: Wi-Fi, coverage, Bluetooth | 11-22 to 11-26 | 11-18 | 11-21 | Done: network agent, connection card, network choice, coverage maps, Continuity experiments C1 and G1, Bluetooth. Then tiered model choice (Q1, Q1b) and the `edge` launcher (11-23 to 11-29) |
+| 9 iPhone client and battery-time model | 11-27 to 11-28 | | | Paused for final exams; after graduation |
+| 10 Portfolio | 11-29 to 11-30 | 11-30 | | Documentation and project page done; demo after Stage 9 |
 
 ## History before this log
 
@@ -348,4 +348,14 @@ Same day, from the user's review of the guide: "can I run a document question?" 
   keep-the-loaded-model rule: 15 of 18 in 122 s (Q1: 178 s), two loads instead of six, five light questions kept
   on the loaded 14B. Conclusion recorded in docs/reviews.md: here the choice ends up close to 14B alone after the
   first hard question; it helps sessions of short questions and catches empty light answers.
+
+## 2026-11-30 — Pause after Stage 8
+
+- Work stops here for final exams and continues after graduation. Documentation closed for this point:
+  docs/journey.md (the question, experiment, conclusion and fix of every stage, including the results against my
+  expectations), README status and model tiers, roadmap status. A project page summarises the same for readers who
+  will not open the repository.
+- Open items carried over: Stage 9 (iPhone client, battery-time model; discharge sessions have been logged since
+  11-16), experiment L1, the calculation tools that failed three questions in Q1, a second home and a new coverage
+  walk for the Wi-Fi rules and the door-path model.
 

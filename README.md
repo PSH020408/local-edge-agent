@@ -8,6 +8,12 @@ locally through Ollama; nothing is sent to a cloud service.
 
 Author: PARK, SEHO
 
+**Why.** Small local models cannot be trusted with arithmetic or facts they were not given, so the project is built
+on one rule: *a model explains, code decides*. Tools compute, code checks every number in an answer against the
+document or the measurement, and the language model only understands the question and writes the result. From
+Stage 7 the MacBook is treated as an embedded device: the agent reads its own battery, power, thermal and radio
+hardware, diagnoses in code within a time and energy budget, and every threshold comes from an experiment.
+
 ```
 edge·auto> reports/apple_10k_2025.pdf Check that Apple's total assets equal total liabilities plus shareholders' equity.
 agent> Apple's total assets at September 27, 2025, are $359,241 million [p.34]. The total liabilities are
@@ -25,7 +31,9 @@ Both answers are from recorded test runs, slightly shortened ([document run](eva
 device Run D6).
 
 **New here?** The [user manual](docs/manual.md) walks through installing it and using each part, stage by
-stage, with the reason behind each design choice.
+stage, with the reason behind each design choice. **How the thinking went:** [docs/journey.md](docs/journey.md)
+follows the project from question to experiment to fix, stage by stage, including the results that went against
+my expectations.
 
 **Contents**
 - [Quick start](#quick-start)
@@ -263,8 +271,8 @@ All maps (each router and band, both bands, Bluetooth LE from an iPhone): [docs/
 Method, assumptions and results: [docs/wifi_method.md](docs/wifi_method.md). Every experiment with its prediction
 and gate: [evals/wireless/experiments.md](evals/wireless/experiments.md).
 
-**Next, Stage 9:** ask the Mac's agent from an iPhone (Shortcuts and Siri); a battery-time model fitted on logged
-discharge sessions.
+**Later (Stage 9, after graduation):** ask the Mac's agent from an iPhone (Shortcuts and Siri); a battery-time model
+fitted on the discharge sessions logged since 11-16.
 
 ### Limits
 
@@ -295,6 +303,11 @@ question --> router (keyword rules; a small model only if the rules tie)
             code checks the answer: every number must be in the measurements or the document;
             a failed answer is rewritten once, then replaced by a template
 ```
+
+Each job goes to the lightest model that passed its tests: code and keyword rules first, `qwen3:1.7b` only when
+the rules tie, `qwen3:4b-instruct` for answers about the Mac and its network, `qwen3:8b` or `qwen3:14b` chosen per
+question for general work, `qwen3-vl:8b-instruct` for images and pages, `qwen3:14b` for documents
+([why, with experiments Q1 and Q1b](docs/reviews.md)).
 
 The rule behind it: **a model explains, code decides.** The battery answer at the top was written from this
 report, which code built from the sensors (shortened):
@@ -332,7 +345,7 @@ Every part goes through the same loop:
 5. **Rerun the full set**, not only the failing cases, to catch regressions.
 6. **Holdout once:** unseen documents or problems, code frozen, one run.
 
-375 offline tests run without Ollama, using a scripted fake model and recorded hardware outputs.
+About 470 offline tests run without Ollama, using a scripted fake model and recorded hardware outputs.
 
 ### Problems found and how they were fixed
 
@@ -373,8 +386,9 @@ The full history, with dates and every run: [docs/devlog.md](docs/devlog.md).
 | 4-6 | Documents: cited answers, equations, tables, statements and charts | Done (one holdout pending) |
 | 7 | This Mac: sensors, battery and performance agents, energy policy, workloads, power controller | Done |
 | 8 | Network agent: radio chain to per-use verdicts, network choice, game advice, Bluetooth; experiments W1-W3, two coverage walks, C1, G1 | Done (11-21) |
-| 9 | iPhone client, battery-time model | Next |
-| 10 | Results, plots, demo | Planned |
+| 8+ | Tiered models with the model chosen per question (experiments Q1, Q1b); the `edge` launcher | Done (11-29) |
+| 9 | iPhone client, battery-time model | Paused for final exams; after graduation |
+| 10 | Portfolio: documentation and project page done (11-30); demo recording after Stage 9 | Partly done |
 
 Dates and "done when" criteria: [docs/roadmap.md](docs/roadmap.md).
 
@@ -383,6 +397,7 @@ Dates and "done when" criteria: [docs/roadmap.md](docs/roadmap.md).
 | Document | Content |
 |---|---|
 | [docs/manual.md](docs/manual.md) | User manual: install, then each stage with what to ask, what you get and why |
+| [docs/journey.md](docs/journey.md) | How the thinking went: the question, experiment, conclusion and fix of every stage |
 | [docs/device_questions.md](docs/device_questions.md) | User guide for questions about the Mac, its network and Bluetooth |
 | [docs/examples/network.md](docs/examples/network.md) | Real answers of the network agent from the final live run |
 | [docs/wifi_method.md](docs/wifi_method.md) | Wi-Fi and Bluetooth measurement: sources, assumptions, results |

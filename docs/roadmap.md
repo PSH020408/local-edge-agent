@@ -53,6 +53,10 @@ discharge sessions logged from Stage 7 on).
 Progress is checked against this table every day in `docs/devlog.md`. If a stage runs late, items
 marked *stretch* are dropped first.
 
+**Status on 2026-11-30:** Stages 0-8 done (Stage 8 ahead of plan, on 11-21, followed by the tiered model choice and
+the launcher). Stage 9 is paused for final exams and continues after graduation; of Stage 10, the documentation
+and the project page are done, the demo recording waits for Stage 9.
+
 ## Budgets for every device agent
 
 | Budget | Target |
@@ -136,7 +140,7 @@ Planned from the design review of 11-23 ([reviews.md](reviews.md)): experiment L
 adds anything to the network answers (new phrasings routed by rules alone against rules plus the model; the card
 alone against the card with the model's text, judged by people without the background).
 
-## Stage 9 — iPhone client (11-27 to 11-28)
+## Stage 9 — iPhone client (paused; after graduation)
 
 - [ ] Local HTTP endpoint on the Mac (home network only, shared key)
 - [ ] iPhone Shortcut "Ask Mac" with Siri: question to the Mac agent, answer back on the phone
@@ -146,12 +150,13 @@ alone against the card with the model's text, judged by people without the backg
 
 Done when: a Mac diagnosis can be asked and read on the iPhone.
 
-## Stage 10 — Portfolio (11-29 to 11-30)
+## Stage 10 — Portfolio (documentation done 11-30; demo after Stage 9)
 
-- README with the architecture, results tables and plots (coverage maps, controller response, budgets before and after)
-- Demo recording: a spoken question on the iPhone → diagnosis on the Mac → answer on the phone
-- Final scenario runs for every agent
-- Answer examples per agent exported from the run reports (`logs/` stays private: live cases name the processes running on this Mac), and screenshots of the terminal and the iPhone
+- [x] README with the architecture, results tables and coverage maps; user manual; the line of reasoning ([journey.md](journey.md)); design reviews
+- [x] Project page summarising the problem, design, experiments and results
+- [ ] Demo recording: a spoken question on the iPhone → diagnosis on the Mac → answer on the phone
+- [ ] Final scenario runs for every agent
+- [x] Answer examples per agent exported from the run reports (`logs/` stays private: live cases name the processes running on this Mac), and screenshots of the terminal and the iPhone
 
 ## Later
 
